@@ -1,0 +1,39 @@
+[init]
+	defaultBranch = main
+[user]
+	email = lilbrown3000@gmail.com
+	name = BugSquasher
+[credential "https://github.com"]
+	helper =
+	helper = !/usr/bin/gh auth git-credential
+[alias]
+	hist = log --graph --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%an%C(reset)%C(bold yellow)%d%C(reset) %C(dim white)- %s%C(reset)' --all
+[oh-my-zsh]
+	hide-dirty = 1
+	hide-dirty = 1
+[http]
+	version = HTTP/1.1
+	lowSpeedLimit = 0
+	lowSpeedTime = 999999
+[credential]
+	helper = store
+[pager]
+	log = cat
+[core]
+	pager = less -+F -+X
+	compression = 9
+	whitespace = error
+	preloadindex = true
+[advice]
+	addEmptyPathspec = false
+	pushNonFastForward = false
+	statusHints = false
+[url "git@github.com:VesperQuartz/"]
+	insteadOf = "vq:"
+[pull]
+	rebase = true
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true

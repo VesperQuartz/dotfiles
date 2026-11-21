@@ -1,0 +1,8 @@
+[Unit]
+Description=Fires when DeepSeek peak starts
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 01,06:00:00 UTC
+
+[Install]
+WantedBy=timers.target

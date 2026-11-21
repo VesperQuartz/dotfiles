@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=input-remapper-tray
+Exec=input-remapper-tray --check-autostart
+Hidden=true

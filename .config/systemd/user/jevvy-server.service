@@ -1,0 +1,9 @@
+[Unit]
+Description=llama.cpp server for jevvy
+
+[Service]
+ExecStart=/usr/bin/llama-server -hf ggml-org/Kev-4B-GGUF -ngl 99 -c 16384 --port 8090
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

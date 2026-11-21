@@ -1,0 +1,9 @@
+[Unit]
+Description=24 hrs timer
+
+[Timer]
+OnCalendar=Mon..Sun *-*-* 1:0/30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

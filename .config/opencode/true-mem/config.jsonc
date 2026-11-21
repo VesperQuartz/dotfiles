@@ -1,0 +1,12 @@
+{
+  // Storage location: "legacy" = ~/.true-mem/ (default), "opencode" = ~/.config/opencode/true-mem/
+  "storageLocation": "opencode",
+  // Injection mode: 0 = session start only (recommended), 1 = every prompt
+  "injectionMode": 1,
+  // Sub-agent mode: 0 = disabled, 1 = enabled (default)
+  "subagentMode": 1,
+  // Embeddings: 0 = Jaccard similarity only, 1 = hybrid (Jaccard + embeddings)
+  "embeddingsEnabled": 1,
+  // Maximum memories to inject per prompt (10-50 recommended)
+  "maxMemories": 20
+}

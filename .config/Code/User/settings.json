@@ -1,0 +1,6 @@
+{
+    "remote.SSH.remotePlatform": {
+        "*.gitpod.io": "linux"
+    },
+    "workbench.colorCustomizations": {}
+}

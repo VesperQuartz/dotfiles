@@ -1,0 +1,9 @@
+[Unit]
+Description=Wallpaper changer
+
+[Service]
+Type=oneshot
+ExecStart=/home/brown/.local/bin/scripts/switch
+
+[Install]
+WantedBy=default.target

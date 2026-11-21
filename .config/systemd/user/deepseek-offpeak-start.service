@@ -1,0 +1,6 @@
+[Unit]
+Description=Notify: DeepSeek off-peak started
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/notify-send -i dialog-information "DeepSeek off-peak started" "Half price now. Go ahead and run the big jobs."

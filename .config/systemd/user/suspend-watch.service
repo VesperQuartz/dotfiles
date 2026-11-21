@@ -1,0 +1,13 @@
+[Unit]
+Description=Temporary: log who calls login1 Suspend (diagnostics)
+After=systemd-user-sessions.service
+
+[Service]
+ExecStart=/usr/bin/busctl --system monitor org.freedesktop.login1 --match "type='method_call',interface='org.freedesktop.login1.Manager',member='Suspend'"
+StandardOutput=append:/home/brown/.local/state/suspend-watch.log
+StandardError=journal
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

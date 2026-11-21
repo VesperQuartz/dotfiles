@@ -1,0 +1,6 @@
+[Unit]
+Description=Record CPU temperature, clocks and top process
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/heat-snap

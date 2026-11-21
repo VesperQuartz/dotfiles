@@ -1,0 +1,6 @@
+[Unit]
+Description=Notify: DeepSeek off-peak ended
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/notify-send -u critical -i dialog-warning "DeepSeek off-peak ended" "Peak pricing started. Costs are 2x now."

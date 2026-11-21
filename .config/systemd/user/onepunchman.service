@@ -1,0 +1,12 @@
+[Unit]
+Description=onepunchman
+Wants=onepunchman.timer
+
+[Service]
+ExecStart=/home/brown/.local/bin/scripts/onepunch.py
+WorkingDirectory=/home/brown/.local/bin/scripts
+Environment="DISPLAY=:0" "XAUTHORITY=/home/brown/.Xauthority"
+
+
+[Install]
+WantedBy=default.target

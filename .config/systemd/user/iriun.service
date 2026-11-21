@@ -1,0 +1,11 @@
+[Unit]
+Description=Iriun Webcam Daemon
+After=network.target sound.target
+
+[Service]
+ExecStart=/usr/bin/iriunwebcam
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=default.target
