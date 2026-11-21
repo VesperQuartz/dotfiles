@@ -5,7 +5,7 @@ require("config.keymaps")
 
 require("servers.bashls")
 require("servers.biome")
-require("servers.ccls")
+require("servers.git")
 require("servers.clangd")
 require("servers.cssls")
 require("servers.elixirls")

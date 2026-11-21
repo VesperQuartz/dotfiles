@@ -57,6 +57,16 @@ return {
 			padding = { right = 1 },
 		})
 
+		ins_left({
+			function()
+				local reg = vim.fn.reg_recording()
+				if reg == "" then return "" end
+				return "● REC @" .. reg
+			end,
+			color = { fg = colors.red, gui = "bold" },
+			padding = { left = 0, right = 1 },
+		})
+
 		ins_left({ "filesize", cond = conditions.buffer_not_empty })
 		ins_left({ "filename", cond = conditions.buffer_not_empty, color = { fg = colors.magenta, gui = "bold" } })
 		ins_left({ "location" })

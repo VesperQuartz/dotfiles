@@ -1,177 +1,262 @@
+@define-color base      #1a1b26;
+@define-color mantle    #16161e;
+@define-color surface0  #292e42;
+@define-color surface1  #3b4261;
+@define-color surface2  #414868;
+@define-color overlay0  #545c7e;
+@define-color overlay1  #565f89;
+@define-color overlay2  #7a82ab;
+@define-color subtext0  #a9b1d6;
+@define-color subtext1  #c0caf5;
+@define-color text      #c0caf5;
+@define-color blue      #7aa2f7;
+@define-color lavender  #bb9af7;
+@define-color sapphire  #7dcfff;
+@define-color teal      #73daca;
+@define-color green     #9ece6a;
+@define-color yellow    #e0af68;
+@define-color peach     #ff9e64;
+@define-color red       #f7768e;
+@define-color mauve     #bb9af7;
+
 * {
+	font-family: "Iosevka Nerd Font";
+	font-size: 14px;
+	font-weight: 500;
 	border: none;
-	font-family: Iosevka Nerd Font;
-	font-size: 15px;
-	padding: 0px 2px 0px 2px;
+	background-image: none;
+	min-height: 0;
 }
 
 window#waybar {
-	/*  background-color: rgba(18, 21, 29, 0.98);  */
-	/* background-color: #12151d; */
-	background-color: rgba(0, 0, 0, 0);
-	color: #abb2bf;
-	transition-property: background-color;
-	transition-duration: 0.5s;
+	background-color: @base;
+	color: @text;
+	border-bottom: 1px solid @surface0;
 }
 
-window#waybar.hidden {
-	opacity: 0.2;
+tooltip {
+	background-color: @mantle;
+	border: 1px solid @surface1;
+	border-radius: 8px;
 }
 
-#workspaces,
-#mode,
-#cpu,
-#memory,
-#temperature,
-#custom-media,
-#custom-fans,
+tooltip label {
+	color: @text;
+	padding: 4px 6px;
+}
+
 #custom-arch,
-#simpleclock,
-#idle_inhibitor,
+#workspaces,
+#taskbar,
 #window,
-#language,
+#mode,
+#memory,
+#clock,
+#bluetooth,
+#network,
 #pulseaudio,
 #backlight,
 #battery,
-#network,
-#bluetooth,
-#custom-wl-gammarelay-brightness,
-#custom-wl-gammarelay-temperature,
-#custom-clock,
+#custom-notification,
 #tray {
-	background-color: #1e222a;
+	padding: 0 8px;
+	margin: 3px 1px;
+	border-radius: 7px;
+}
+
+#custom-arch {
+	color: @blue;
+	font-size: 16px;
+}
+
+#window {
+	color: @subtext0;
+	font-weight: 500;
+}
+
+#memory {
+	color: @teal;
+}
+
+#custom-arch:hover,
+#bluetooth:hover,
+#network:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#battery:hover,
+#custom-notification:hover {
+	background-color: @surface0;
+}
+
+#mode {
+	background-color: @peach;
+	color: @base;
+	font-weight: 600;
 	padding: 0 10px;
-	margin: 2px 4px 5px 4px;
-	border: 3px solid rgba(0, 0, 0, 0);
-	border-radius: 90px;
-	background-clip: padding-box;
+}
+
+#workspaces {
+	padding: 0 4px;
 }
 
 #workspaces button {
 	padding: 0 5px;
-	min-width: 20px;
-	color: #61afef;
+	margin: 3px 1px;
+	border-radius: 7px;
+	background-color: transparent;
+	color: @overlay2;
 }
 
-#workspaces button:hover {
-	background-color: rgba(0, 0, 0, 0.2);
+#workspaces button.occupied {
+	color: @subtext0;
 }
 
 #workspaces button.focused {
-	color: #c678dd;
+	background-color: @surface0;
+	color: @blue;
 }
 
 #workspaces button.urgent {
-	color: #e06c75;
+	color: @red;
 }
 
-#cpu {
-	color: #61afef;
+#workspaces button:hover {
+	background-color: @surface1;
+	color: @text;
 }
 
-#memory {
-	color: #c678dd;
+#taskbar {
+	padding: 0 4px;
 }
 
-#custom-notification {
-	font-family: "MonaspiceRn NFP";
-	margin-right: 2px;
-	margin-left: 2px;
-	color: #1e222a;
+#taskbar button {
+	padding: 0 4px;
+	margin: 3px 1px;
+	border-radius: 7px;
 }
 
-#temperature {
-	color: #d19a66;
+#taskbar button.active {
+	background-color: @surface0;
 }
 
-#temperature.critical {
-	background-color: #e06c75;
-}
-
-#custom-media {
-	background-color: #c678dd;
-	color: #1e222a;
-}
-
-#custom-fans {
-	color: #98c379;
-}
-
-#custom-arch {
-	color: #1793d1;
-	font-size: 20px;
+#taskbar button:hover {
+	background-color: @surface1;
 }
 
 #clock {
-	color: #61afef;
+	color: @text;
+	font-weight: 600;
 }
 
-#idle_inhibitor {
-	color: #abb2bf;
+#clock.date {
+	padding: 0 4px 0 16px;
+	color: @subtext0;
+	font-weight: 500;
 }
 
-#idle_inhibitor.activated {
-	background-color: #abb2bf;
-	color: #1e222a;
+#clock.time {
+	padding: 0 16px 0 4px;
 }
 
-#custom-clock {
-	color: #c678dd;
+#bluetooth {
+	color: @overlay2;
 }
 
-#language {
-	color: #56b6c2;
+#bluetooth.enabled {
+	color: @subtext0;
+}
+
+#bluetooth.connected {
+	color: @blue;
+}
+
+#network {
+	color: @sapphire;
+}
+
+#network.disconnected {
+	color: @red;
 }
 
 #pulseaudio {
-	color: #d19a66;
+	color: @mauve;
 }
 
 #pulseaudio.muted {
-	background-color: #e06c75;
-	color: #1e222a;
+	color: @red;
 }
 
 #backlight {
-	color: #61afef;
+	color: @yellow;
 }
 
 #battery {
-	color: #98c379;
+	color: @green;
+	background-color: transparent;
 }
 
 #battery.charging,
 #battery.plugged {
-	background-color: #98c379;
-	color: #1e222a;
+	color: @green;
 }
 
-@keyframes blink {
-	to {
-		background-color: #1e222a;
-		color: #e06c75;
+#battery.warning:not(.charging) {
+	color: @yellow;
+	background-color: transparent;
+}
+
+@keyframes battery-flash {
+	0% {
+		color: @red;
+		background-color: transparent;
+	}
+	49% {
+		color: @red;
+		background-color: transparent;
+	}
+	50% {
+		color: @base;
+		background-color: @red;
+	}
+	99% {
+		color: @base;
+		background-color: @red;
+	}
+	100% {
+		color: @red;
+		background-color: transparent;
 	}
 }
 
 #battery.critical:not(.charging) {
-	background-color: #e06c75;
-	color: #1e222a;
-	animation-name: blink;
-	animation-duration: 0.5s;
-	animation-timing-function: linear;
-	animation-iteration-count: infinite;
-	animation-direction: alternate;
+	color: @red;
+	background-color: transparent;
+	animation: battery-flash 1s linear infinite;
 }
 
-#network {
-	color: #c678dd;
+#custom-notification {
+	color: @overlay2;
 }
 
-#network.disconnected {
-	background-color: #e06c75;
-	color: #1e222a;
+#custom-notification.notification {
+	color: @yellow;
+}
+
+#custom-notification.dnd-none,
+#custom-notification.dnd-notification,
+#custom-notification.dnd-inhibited-none,
+#custom-notification.dnd-inhibited-notification {
+	color: @red;
 }
 
 #tray {
-	min-width: 50px;
+	padding: 0 8px;
+}
+
+#tray > .passive {
+	-gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+	-gtk-icon-effect: highlight;
 }

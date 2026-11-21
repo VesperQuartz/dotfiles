@@ -1,9 +1,7 @@
 #!/bin/sh
-# Times the screen off and puts it to background
+wall="/home/brown/.local/share/wallpapers/wall/813227.jpg"
 swayidle -w \
     timeout 1 'systemctl suspend' \
     resume 'killall -9 swayidle' \
-    before-sleep 'gdmflexiserver' &
-# Locks the screen immediately
-# Kills last background task so idle timer doesn't keep running
+    before-sleep "swaylock -i $wall" &
 kill %%

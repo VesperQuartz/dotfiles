@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# The Android emulator bundled with the SDK is a Qt6 app that only ships the
+# xcb platform plugin, while the sway session exports
+# QT_QPA_PLATFORM=wayland;xcb. Pin it to xcb so the emulator never depends on
+# Qt guessing which plugin actually exists in the bundled Qt.
+export QT_QPA_PLATFORM=xcb
+
+# If the IDE is switched onto XWayland, AWT re-parents its own windows and they
+# end up hidden behind an invisible frame on tiling compositors.
+export _JAVA_AWT_WM_NONREPARENTING=1
+
+exec /usr/bin/android-studio "$@"

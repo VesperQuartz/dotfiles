@@ -1,6 +1,6 @@
-vim.lsp.enable("rust-analyzer")
+vim.lsp.enable("rust_analyzer")
 
-vim.lsp.config("rust-analyzer", {
+vim.lsp.config("rust_analyzer", {
 	settings = {
 		["rust-analyzer"] = {
 			checkOnSave = {

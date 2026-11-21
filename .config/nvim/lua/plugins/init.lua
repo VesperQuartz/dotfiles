@@ -1,5 +1,4 @@
 return {
-	{ "rafamadriz/friendly-snippets", lazy = false },
 	{ "kosayoda/nvim-lightbulb", lazy = false, opts = { autocmd = { enabled = true } } },
 	{
 		"MeanderingProgrammer/render-markdown.nvim",
@@ -11,7 +10,6 @@ return {
 		branch = "sui-move",
 		lazy = false,
 	},
-	{ "folke/lsp-colors.nvim", lazy = false, opts = { Error = "#db4b4b", Warning = "#e0af68", Information = "#0db9d7", Hint = "#10B981" } },
 
 	{
 		"fei6409/log-highlight.nvim",
@@ -36,7 +34,7 @@ return {
 			},
 		},
 	},
-	"rebelot/kanagawa.nvim",
+	{ "rebelot/kanagawa.nvim", lazy = false, priority = 1000 },
 	{
 		"olrtg/nvim-emmet",
 		config = function()
@@ -56,7 +54,6 @@ return {
 	},
 	{ "isobit/vim-caddyfile", lazy = false },
 	"nvim-lua/plenary.nvim",
-	{ "kdheepak/lazygit.nvim", lazy = false },
 	"udalov/kotlin-vim",
 	{
 		"akinsho/bufferline.nvim",

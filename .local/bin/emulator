@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# The bundled Qt6 build only provides the xcb platform plugin, never let the
+# session's QT_QPA_PLATFORM=wayland;xcb pick a plugin that is not present.
+export QT_QPA_PLATFORM=xcb
+
+exec /home/brown/Android/Sdk/emulator/emulator "$@"

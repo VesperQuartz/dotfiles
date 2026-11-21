@@ -1,5 +1,4 @@
 return {
-	{ "norcalli/nvim-colorizer.lua", lazy = false },
 	{ "brenoprata10/nvim-highlight-colors", lazy = false, opts = {} },
 	{
 		"razak17/tailwind-fold.nvim",
@@ -13,6 +12,6 @@ return {
 		event = "VeryLazy",
 		dependencies = { "nvim-treesitter/nvim-treesitter" },
 		---@type TailwindAutoSort.Config
-		opts = {}, -- your configuration
+		opts = { enable_autocmd = false }, -- manual :TailwindAutoSortRun only
 	},
 }

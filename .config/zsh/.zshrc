@@ -4,6 +4,15 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+setopt append_history
+setopt share_history
+setopt hist_ignore_dups
+setopt hist_expire_dups_first
+setopt hist_find_no_dups
+setopt hist_reduce_blanks
+setopt no_beep
+setopt inc_append_history
+
 ZSH_DISABLE_COMPFIX=true
 ZSH_COMPDUMP="$HOME/.cache/.zcompdump"
 # ─── Oh-my-zsh ────────────────────────────────────────────────────────────────
@@ -184,3 +193,9 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
+
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+fpath+=/home/linuxbrew/.linuxbrew/share/zsh/site-functions
+
+# Hutch
+export PATH='/home/brown/.hutch/bin':"$PATH"

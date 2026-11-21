@@ -1,9 +1,8 @@
 return {
-	{ "bluz71/vim-nightfly-colors", name = "nightfly", lazy = false, priority = 1000 },
-	{ "bluz71/vim-moonfly-colors", name = "moonfly", lazy = false, priority = 1000 },
 	{
 		"catppuccin/nvim",
 		name = "catppuccin",
+		lazy = false,
 		priority = 1000,
 		opts = {
 			flavour = "macchiato", -- latte, frappe, macchiato, mocha
@@ -39,21 +38,23 @@ return {
 			color_overrides = {},
 			custom_highlights = {},
 			integrations = {
-				cmp = true,
 				gitsigns = true,
-				nvimtree = true,
 				treesitter = false,
 				notify = false,
 				mini = true,
-				barbar = true,
 			},
 		},
 	},
-	{ "dracula/vim" },
-	{ "rose-pine/neovim", name = "rose-pine" },
 	{
-		"olimorris/onedarkpro.nvim",
-		priority = 1000, -- Ensure it loads first
+		"Mofiqul/dracula.nvim",
+		lazy = false,
+		priority = 1000,
+	},
+	{
+		"rose-pine/neovim",
+		name = "rose-pine",
+		lazy = false,
+		priority = 1000,
 	},
 	{
 		"folke/tokyonight.nvim",
@@ -61,5 +62,9 @@ return {
 		priority = 1000,
 		opts = {},
 	},
-	{ "EdenEast/nightfox.nvim" }, -- lazy
+	{
+		"EdenEast/nightfox.nvim",
+		lazy = false,
+		priority = 1000,
+	},
 }

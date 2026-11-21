@@ -13,24 +13,24 @@ image_quality = 90
 
 [opener]
 edit = [
-  { run = 'helix "$@"', block = true, for = "unix" },
-  { run = 'nvim "$@"', block = true, for = "unix" },
-  { run = 'pinta "$@"', block = false, for = "unix" },
+  { run = "helix %s", block = true, for = "unix" },
+  { run = "nvim %s", block = true, for = "unix" },
+  { run = "pinta %s", block = false, for = "unix" },
 ]
 
 play = [
-  { run = 'vlc "$@"', orphan = true, for = "unix" },
-  { run = 'mpv "$@"', orphan = true, for = "unix" },
-  { run = 'clapper "$@"', block = false, for = "unix" },
+  { run = "vlc %s", orphan = true, for = "unix" },
+  { run = "mpv %s", orphan = true, for = "unix" },
+  { run = "clapper %s", block = false, for = "unix" },
 ]
 
-open = [{ run = 'xdg-open "$@"', desc = "Open" }]
+open = [{ run = "xdg-open %s", desc = "Open" }]
 
 [open]
 prepend_rules = [
-  { name = "*.json", use = "edit" },
+  { url = "*.json", use = "edit" },
 
-  { name = "*.html", use = [
+  { url = "*.html", use = [
     "edit",
   ] },
 ]
@@ -50,10 +50,10 @@ rules = [
 
 [plugin]
 prepend_previewers = [
-  { name = "*.md", run = "glow" },
+  { url = "*.md", run = "glow" },
   { mime = "text/csv", run = "miller" },
 ]
-append_previewers = [{ name = "*", run = "hexyl" }]
+append_previewers = [{ url = "*", run = "hexyl" }]
 
 [[mgr.prepend_keymap]]
 on = "!"

@@ -1,5 +1,5 @@
 include /etc/sway/config.d/*
-include i3/themes/catppuccin-mocha
+c
 # Default config for sway
 #
 # Copy this to ~/.config/sway/config and edit it to your liking.
@@ -21,59 +21,34 @@ set $term wezterm
 # Note: pass the final command to swaymsg so that the resulting window can be opened
 # on the original workspace that the command was run on.
 set $menu fuzzel
-# set $menu ulauncher-toggle --no-window-shadow
 
 ### Output configuration
 #
 # Example configuration:
 #
 output HDMI-A-1 resolution 1920x1080@60hz
-# output HDMI-A-1 modeline 138.50  1920 1968 2000 2080  1080 1083 1088 1111 +hsync -vsync
 output HDMI-A-1 scale 1.5
-output HDMI-A-1 pos 1280 0
-# output HDMI-A-1 transform 270
+output HDMI-A-1 pos 1920 0
 output HDMI-A-1 bg /home/brown/.local/share/wallpapers/wall/anime-girl-ocean-view-0z.jpg fill
-#
-# You can get the names of your outputs by running: swaymsg -t get_outputs
 output eDP-1 scale 1
-# focus output HDMI-A-1
 output eDP-1 resolution 1920x1080@60hz
 output eDP-1 bg /home/brown/.local/share/wallpapers/wall/anime-girl-ocean-view-0z.jpg fill
-
-#output eDP-1 background /home/brown/Downloads/arch-journey-dark.png fill
 ### Idle configuration
-#
-# Example configuration:
-#
-# exec swayidle -w \
-#          timeout 300 'swaylock -f -c 000000' \
-#          timeout 600 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"' \
-#          before-sleep 'swaylock -f -c 000000'
+set $lock "gtklock -d"
 
-# exec swayidle -w \
-#     timeout 300 "gtklock" \
-#     timeout 600 "systemctl -i suspend"
-#
-
-set $lock-now "swaylock -i /home/brown/.local/share/wallpapers/wall/813227.jpg"
-set $lidclose 'systemctl suspend'
-set $lock "swaylock -i /home/brown/.local/share/wallpapers/wall/813227.jpg"
-
-# exec swayidle -w \
-#   timeout 900 'light -O; light -S 5' \
+# exec / tanstackEndCookies(),
+#   timeout 90000 'light -O; light -S 5' \
 #     resume 'light -I' \
-#   timeout 1500 'swaymsg "output * dpms off"' \
+#   timeout 150000 'swaymsg "output * dpms off"' \
 #     resume 'swaymsg "output * dpms on"' \
 #   timeout 1800 'systemctl suspend' \
-#   before-sleep 'exec swaylock -i /home/brown/.local/share/wallpapers/wall/813227.jpg'
+#   before-sleep 'exec gtklock -d'
 
-bindsym $mod+x exec "swaylock -i /home/brown/.local/share/wallpapers/wall/813227.jpg"
+bindsym $mod+x exec $lock
 
-bindswitch --reload --locked lid:on exec $lidclose
+bindswitch --locked lid:on output eDP-1 disable
+bindswitch --locked lid:off output eDP-1 enable
 
-# input * {
-# }
-bindcode 110 exec wtype -k Tab
 input "type:touchpad" {
     dwt enabled
     accel_profile adaptive
@@ -84,10 +59,13 @@ input "type:touchpad" {
     middle_emulation enabled
 }
 
+input "type:keyboard" {
+  repeat_delay 250
+  repeat_rate 40
+}
+
 input "1:1:AT_Translated_Set_2_keyboard" {
-  xkb_options caps:swapescape
-  # xkb_file ~/.config/sway/custom_layout.xkb
-  # xkb_numlock enabled
+  xkb_file /home/brown/.config/sway/custom_layout.xkb
 }
 
 input "7847:102:2.4G_Mouse" {
@@ -104,11 +82,6 @@ input "12625:4128:YICHIP_2.4G_Receiver_Consumer_Control" {
     natural_scroll enabled
     middle_emulation enabled
 }
-
-# input type:keyboard xkb_numlock enabled
-#
-# You can get the names of your inputs by running: swaymsg -t get_inputs
-# Read `man 5 sway-input` for more information about this section.
 hide_edge_borders smart
 focus_follows_mouse no
 workspace_auto_back_and_forth yes
@@ -126,7 +99,7 @@ bar {
 }
 
 # Font
-font pango: Inconsolata 12
+font pango: Iosevka Nerd Font 11
 
 # Window borders
 default_border pixel 3
@@ -138,16 +111,13 @@ gaps right 2
 gaps left 2
 gaps inner 8
 
-#border_images.unfocused /some/folder/image.png
-#border_images.urgent /some/folder/image.png
-
-# target                 title     bg    text   indicator  border
-client.focused           #CF9FFF   $base $text  $rosewater #CF9FFF
-client.focused_inactive  $overlay0 $base $text  $rosewater $overlay0
-client.unfocused         $overlay0 $base $text  $rosewater $overlay0
-client.urgent            $peach    $base $peach $overlay0  $peach
-client.placeholder       $overlay0 $base $text  $overlay0  $overlay0
-client.background        $base
+# target                 title     bg       text     indicator border
+client.focused           #7aa2f7   #1a1b26  #c0caf5  #bb9af7   #7aa2f7
+client.focused_inactive  #3b4261   #1a1b26  #c0caf5  #bb9af7   #3b4261
+client.unfocused         #3b4261   #1a1b26  #a9b1d6  #bb9af7   #3b4261
+client.urgent            #ff9e64   #1a1b26  #ff9e64  #3b4261   #ff9e64
+client.placeholder       #3b4261   #1a1b26  #c0caf5  #3b4261   #3b4261
+client.background        #1a1b26
 
 # Default workspaces for common programs
 
@@ -177,7 +147,7 @@ assign [app_id="^remarkable$"] 4
 assign [app_id="^pinta$"] 4
 assign [app_id="^telegramdesktop$"] 7
 assign [app_id="^virt-manager$"] 10
-assign [app_id="pcmanfm$"] 3
+assign [app_id="^pcmanfm$"] 3
 assign [class="^Alacritty$"] 2
 assign [class="^com.mitchellh.ghostty$"] 2
 assign [class="^Atril$"] 6
@@ -185,11 +155,9 @@ assign [class="^Caja$"] 3
 assign [class="^waterfox$"] 1
 assign [class="^firedragon$"] 1
 assign [class="^Eclipse$"] 4
-# assign [class="^Emulator$" title="Android Emulator - mrlectus:5554"] 4
-# assign [class="^Emulator$" title="Emulator"] 4
 assign [class="^FireFox$"] 1
 assign [class="^Foxit Reader$"] 6
-assign [class="^Gimp-2.10$"] 2
+assign [class="^Gimp-2.10$"] 4
 assign [class="^Insomnia$"] 10
 assign [class="^Mate-terminal$"] 2
 assign [class="^Thorium-browser$"] 1
@@ -200,7 +168,7 @@ assign [class="^VirtualBox Manager$"] 10
 assign [class="^Wpsoffice$"] 10
 assign [class="^code-oss$"] 4
 assign [class="^Code$"] 4
-assign [class="^Spotify$"] 4
+assign [class="^Spotify$"] 5
 assign [class="^discord$"] 9
 assign [class="^Cursor$"] 4
 assign [class="^figma-linux$"] 10
@@ -215,7 +183,6 @@ assign [class="^mpv$"] 5
 assign [class="^okular$"] 6
 assign [class="^postman$"] 4
 assign [class="^bruno$"] 4
-assign [class="^postman$"] 4
 assign [class="^scrcpy$"] 9
 assign [class="^qBittorrent$"] 8
 assign [class="^vlc$"] 5
@@ -223,29 +190,48 @@ assign [class="^vlc$"] 5
 set $opacity 0.9
 for_window [app_id="^alacritty$"] opacity $opacity
 for_window [app_id="^org.gnome.Nautilus$"] opacity $opacity
-for_window [app_id="^org.qbittorrent.qBittorrentorg$"] opacity $opacity
+for_window [app_id="^org.qbittorrent.qBittorrent$"] opacity $opacity
 for_window [app_id="^pcmanfm$"] opacity $opacity
 for_window [app_id="^telegramdesktop$"] opacity $opacity
 for_window [app_id="scrcpy"] border none, floating enable, move position 2ppt 0, move right 30px
-for_window [app_id="zoom" title="Settings"] floating enable, floating_minimum_size 760 x 400
-for_window [app_id="zoom" title="Zoom Meeting(.*)?"] workspace next_on_output --create, move container to workspace current, floating disable, inhibit_idle open
+
+# Android Studio dialogs otherwise open tiled or behind the main window on
+# native Wayland, and floating windows pick up a sway title bar on top of the
+# IDE's own decorations. XWayland matches on class, Wayland on app_id.
+for_window [app_id="^jetbrains-studio$"] border pixel 3
+for_window [class="^jetbrains-studio$"] border pixel 3
+for_window [app_id="^jetbrains-studio$" title="^(Settings|Preferences)$"] floating enable, resize set 1000 720, move position center
+for_window [class="^jetbrains-studio$" title="^(Settings|Preferences)$"] floating enable, resize set 1000 720, move position center
+for_window [app_id="^jetbrains-studio$" title="^Project Structure$"] floating enable, resize set 900 720, move position center
+for_window [class="^jetbrains-studio$" title="^Project Structure$"] floating enable, resize set 900 720, move position center
+for_window [app_id="^jetbrains-studio$" title=".*SDK.*"] floating enable, resize set 900 650, move position center
+for_window [class="^jetbrains-studio$" title=".*SDK.*"] floating enable, resize set 900 650, move position center
+for_window [app_id="^jetbrains-studio$" title=".*AVD Manager.*"] floating enable, resize set 900 650, move position center
+for_window [class="^jetbrains-studio$" title=".*AVD Manager.*"] floating enable, resize set 900 650, move position center
+for_window [app_id="^jetbrains-studio$" title="^About$"] floating enable, move position center
+for_window [class="^jetbrains-studio$" title="^About$"] floating enable, move position center
+
+# The emulator is a resizable window, keep it floating so it cannot be squashed
+# into a tile (which can leave a black area around the device screen).
+for_window [class="^Emulator$"] floating enable, border pixel 3
+for_window [app_id="^emulator$"] floating enable, border pixel 3
+for_window [app_id="^yad$"] floating enable, border none
+for_window [app_id="zoom" title="Settings"] floating enable, resize set 760 400
+for_window [app_id="zoom" title="Zoom Meeting(.*)?"] workspace next_on_output, move container to workspace current, floating disable, inhibit_idle open
 for_window [app_id="zoom" title="^(Zoom|About)$"] border pixel, floating enable
-# for_window [app_id="^com.mitchellh.ghostty$"] border none, floating enabled, resize set 1585 842, move position -5 -5
 for_window [class="^Google-chrome"] border none
-for_window [class="^Emulator$" title="Android Emulator - mrlectus:5554"] border none, enabled disable, move to scratchpad, scratchpad hide
-for_window [class="^Emulator$" title="Emulator"] border none, floating enabled
+# for_window [class="^Emulator$" title="Android Emulator - mrlectus:5554"] border none, move to scratchpad, scratchpad hide
+# for_window [class="^Emulator$" title="Emulator"] border none, floating enable
 for_window [class="^bruno$"] opacity $opacity
 for_window [class="^discord$"] opacity $opacity, border none
 for_window [class="^kitty$"] opacity $opacity
 for_window [class="^postman$"] opacity $opacity
 for_window [class="^st-256color$"] opacity $opacity
-for_window [class="scrcpy"] border none, floating enable, move position 75ppt 0
-for_window [class="^Spotify$"] opacity $opacity, floating enable, floating_minimum_size 760 x 400, border none
+for_window [class="^Spotify$"] opacity $opacity, floating enable, resize set 760 400, border none
 
-# exec_always /home/brown/.config/sway/script.sh
+for_window [app_id="^org.wezfurlong.wezterm$"] swallow [app_id=".*"]
+
 exec nm-applet --indicator
-# exec_always nwg-panel
-
 exec swaync
 
 ### Key bindings
@@ -262,11 +248,7 @@ bindgesture pinch:inward+right move right
 #
 # Start a terminal
 bindsym $mod+Return exec $term
-##bindsym $mod+Return exec  wmctrl -x -a "alacritty" || $term -e tmux
-#bindsym $mod+Return exec  wezterm
-# bindsym $mod+Alt+h exec clipman pick --tool wofi -T'--prompt=my-prompt -i'
-bindsym $mod+Alt+h exec clipman pick --tool bemenu --tool-args="-l 20 --nb '#222222' --nf '#aaaaaa' --sb '#005577' --sf '#ffffff' --fn 'Iosevka 20'"
-
+bindsym $mod+Alt+h exec "clipman pick -t wofi"
 # Toggle workspace.
 bindsym $mod+Tab workspace back_and_forth
 
@@ -281,10 +263,7 @@ bindsym $mod+c kill
 # Start your launcher
 bindsym $mod+d exec $menu
 
-# Upload screenshot and copy url to clipboard
-# bindsym Print exec grim -o $(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | .name')
 bindsym Print exec sway-interactive-screenshot
-# bindsym $mod+Print exec grim -g "$(swaymsg -t get_tree | jq -j '.. | select(.type?) | select(.focused).rect | "\(.x),\(.y \(.widthx\(.height"'"
 bindsym $mod+Print exec sway-interactive-screenshot --video
 
 floating_modifier $mod normal
@@ -293,8 +272,6 @@ floating_modifier $mod normal
 bindsym $mod+r reload
 
 # Exit sway (logs you out of your Wayland session)
-#bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -b 'Yes, exit sway' 'swaymsg exit'
-# #
 # Brightness controls
 bindsym --locked XF86MonBrightnessDown exec light -U 10
 bindsym --locked XF86MonBrightnessUp exec light -A 10
@@ -327,9 +304,8 @@ bindsym $mod+Shift+Left move left
 bindsym $mod+Shift+Down move down
 bindsym $mod+Shift+Up move up
 bindsym $mod+Shift+Right move right
-#
+
 # Workspaces:
-#
 # Switch to workspace
 bindsym $mod+1 workspace number 1
 bindsym $mod+2 workspace number 2
@@ -354,21 +330,7 @@ bindsym $mod+Shift+8 move container to workspace number 8
 bindsym $mod+Shift+9 move container to workspace number 9
 bindsym $mod+Shift+0 move container to workspace number 10
 
-workspace 1 output HDMI-A-1
-workspace 2 output eDP-1
-workspace 3 output HDMI-A-1
-workspace 4 output HDMI-A-1
-workspace 5 output HDMI-A-1
-workspace 6 output HDMI-A-1
-workspace 7 output eDP-1
-workspace 8 output HDMI-A-1
-workspace 10 output HDMI-A-1
-workspace 9 output eDP-1
-# Note: workspaces can have any name you want, not just numbers.
-# We just use 1-10 as the default.
-#
 # Layout stuff:
-#
 # You can "split" the current object of your focus with
 # $mod+b or $mod+v, for horizontal and vertical splits
 # respectively.
@@ -379,7 +341,7 @@ bindsym $mod+v splitv
 bindsym $mod+m layout stacking
 bindsym $mod+s layout tabbed
 bindsym $mod+t layout toggle split
-bindsym $mod+o layout sticky enable
+bindsym $mod+o sticky enable
 
 # Make the current focus fullscreen
 bindsym $mod+f fullscreen
@@ -430,20 +392,20 @@ mode "resize" {
 
 bindsym $mod+Shift+r mode "resize"
 bindsym $mod+e exec emote
-bindsym $mod+Shift+b bzmenu --launcher fuzzel
+bindsym $mod+Shift+b exec bzmenu --launcher fuzzel
+bindsym $mod+Shift+c exec $term -e nvim ~/.config/sway/config
+bindsym $mod+Shift+g exec /home/brown/.config/sway/scripts/toggle-gaps.sh
+bindsym $mod+Shift+p exec /home/brown/.config/sway/scripts/power-menu.sh
+bindsym $mod+Ctrl+c exec hyprpicker -a
+bindsym $mod+Ctrl+Print exec wf-recorder -f ~/Videos/recording-$(date +%Y%m%d-%H%M%S).mp4
+bindsym $mod+Ctrl+Shift+Print exec pkill -INT wf-recorder
 
-# exec_always autotiling
-exec_always wlsunset -l 9.076479 -L 7.398574
 exec sway-audio-idle-inhibit
 exec wl-paste -t text --watch clipman store --max-items=1000
-exec_always /home/brown/.config/sway/scripts/audio
+exec_always pkill -f /home/brown/.config/sway/scripts/audio; /home/brown/.config/sway/scripts/audio
 exec bash /home/brown/n8nsetup
 exec sirula --daemon
-# exec foot --server
-# exec systemctl --user enable --now ulauncher
 exec systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK
 exec --no-startup-id kdeconnect-indicator
-exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 2>/dev/null && \
-exec hash dbus-update-activation-environment 2>/dev/null && \
-exec hash dbus-update-activation-environment 2>/dev/null && \
-     dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK
+exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+exec bash -c 'hash dbus-update-activation-environment 2>/dev/null && dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK'

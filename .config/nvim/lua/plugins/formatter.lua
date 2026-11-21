@@ -5,14 +5,20 @@ return {
 		{
 			"<leader>l",
 			function()
-				require("conform").format({ async = true, lsp_format = "never" })
+				require("conform").format({ async = true, lsp_format = "fallback" })
 			end,
 			mode = "",
 			desc = "[F]ormat buffer",
 		},
 	},
 	opts = {
-		notify_on_error = true,
+		notify_on_error = false,
+		format_on_save = function(bufnr)
+			return {
+				timeout_ms = 3000,
+				lsp_format = "fallback",
+			}
+		end,
 		formatters_by_ft = {
 			http = { "kulala" },
 			lua = { "stylua" },
@@ -21,10 +27,15 @@ return {
 			css = { "biome" },
 			json = { "biome" },
 			jsonc = { "biome" },
-			javascriptreact = { "biome", "biome-organize-imports" },
-			typescriptreact = { "biome", "biome-organize-imports" },
-			javascript = { "biome", "biome-organize-imports" },
-			typescript = { "biome", "biome-organize-imports" },
+			javascript = { "oxlint", "oxfmt" },
+			typescript = { "oxlint", "oxfmt" },
+			javascriptreact = { "oxlint", "oxfmt" },
+			typescriptreact = { "oxlint", "oxfmt" },
+
+			-- javascriptreact = { "biome", "biome-organize-imports" },
+			-- typescriptreact = { "biome", "biome-organize-imports" },
+			-- javascript = { "biome", "biome-organize-imports" },
+			-- typescript = { "biome", "biome-organize-imports" },
 			typst = { lsp_format = "fallback" },
 			rust = { "rustfmt", "dioxus", lsp_format = "fallback" },
 			proto = { "buf", lsp_format = "fallback" },
@@ -35,12 +46,6 @@ return {
 			python = { "black" },
 			["_"] = { "trim_whitespace" },
 		},
-		format_on_save = function(bufnr)
-			return {
-				timeout_ms = 500,
-				lsp_format = "never",
-			}
-		end,
 	},
 	config = function(_, opts)
 		opts.formatters = {

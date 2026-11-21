@@ -1,0 +1,44 @@
+window {
+	background-color: #1a1b26;
+	color: #c0caf5;
+	font-family: "Iosevka Nerd Font";
+	font-size: 13px;
+	border: none;
+	border-radius: 0;
+}
+
+decoration {
+	background-color: #1a1b26;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+calendar {
+	background-color: #1a1b26;
+	color: #c0caf5;
+	border: none;
+	padding: 4px;
+}
+
+calendar:selected {
+	background-color: #7aa2f7;
+	color: #1a1b26;
+	border-radius: 6px;
+}
+
+calendar:indeterminate {
+	color: #565f89;
+}
+
+button {
+	background-color: #292e42;
+	color: #c0caf5;
+	border: none;
+	border-radius: 6px;
+	padding: 2px 6px;
+}
+
+button:hover {
+	background-color: #3b4261;
+}

@@ -1,269 +1,185 @@
 {
   "layer": "top",
+  "position": "top",
+  "height": 36,
+  "spacing": 0,
   "modules-left": [
     "custom/arch",
-    "sway/mode",
+    "sway/workspaces",
     "wlr/taskbar",
-    "sway/window"
+    "sway/window",
+    "sway/mode"
   ],
   "modules-center": [
-    "custom/clock",
-    "memory"
+    "clock#date",
+    "clock#time"
   ],
   "modules-right": [
-    "group/notifications",
+    "memory",
+    "network",
+    "bluetooth",
+    "pulseaudio",
+    "backlight",
+    "battery",
+    "custom/notification",
     "tray"
   ],
-  "tray": {
-    "icon-size": 20,
-    "spacing": 10
-  },
-  "custom/spotify": {
-    "exec": "$HOME/.config/waybar/scripts/spotify.sh",
-    "max-length": 40,
-    "format": " {}",
-    "on-click": "sleep 0.1 && eww open --toggle dashboard",
+  "custom/arch": {
+    "format": "",
+    "on-click": "sirula",
     "tooltip": false
-  },
-	"custom/clock": {
-		"exec": "echo '  '$(date +'%H:%M')'  '",
-		"interval": 5
-  },
-  "wlr/taskbar": {
-    "format": "{icon}",
-    "icon-size": 27,
-    "tooltip-format": "{title}",
-    "on-click": "activate",
-    "markup": true,
-    "active-first": true,
-    "tooltip": false,
-    "on-click-middle": "close",
-    "ignore-list": [],
-    "app_ids-mapping": {
-      "firefoxdeveloperedition": "firefox-developer-edition"
-    },
-    "rewrite": {
-      "Firefox Web Browser": "Firefox",
-      "Foot Server": "Terminal"
-    }
-  },
-  "sway/window": {
-    "format": "{title}",
-    "max-length": 50,
-    "rewrite": {
-      "(.*) - Mozilla Firefox": "🌎 $1",
-      "(.*) - vim": " $1",
-      "(.*) - zsh": " [$1]"
-    }
   },
   "sway/workspaces": {
     "disable-scroll": false,
     "all-outputs": true,
     "format": "{icon}",
     "format-icons": {
-      "1": "🌎 ",
-      "2": " ",
-      "3": " ",
+      "1": "🌎",
+      "2": "",
+      "3": "",
       "4": "",
-      "5": " ",
+      "5": "",
       "6": "󰲇",
-      "7": " ",
-      "8": " ",
+      "7": "",
+      "8": "",
       "9": "",
-      "10": " ",
-      "urgent": " ",
-      "focused": " ",
-      "default": " "
-    }
-  },
-  "wlr/workspaces": {
-    "format": "{icon}",
-    "on-click": "activate",
-    "format-icons": {
-      "1": "",
-      "2": "",
-      "3": "",
-      "4": "",
-      "5": "",
+      "10": "",
       "urgent": "",
-      "active": "",
+      "focused": "",
       "default": ""
-    },
-    "sort-by-number": true
-  },
-  "memory": {
-    "interval": 30,
-    "format": "{used:0.1f}G/{total:0.1f}G "
-  },
-  "power-profiles-daemon": {
-    "format": "{icon}",
-    "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-    "tooltip": true,
-    "format-icons": {
-      "default": "",
-      "performance": "",
-      "balanced": "",
-      "power-saver": ""
     }
+  },
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-size": 18,
+    "tooltip-format": "{title}",
+    "tooltip": true,
+    "on-click": "activate",
+    "on-click-middle": "close",
+    "active-first": true
   },
   "sway/mode": {
     "format": " {}",
-    "max-length": 50
+    "max-length": 40
   },
-  "sway/language": {
-    "format": "{short} ⠀"
+  "bluetooth": {
+    "format": "󰂯",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱",
+    "tooltip-format": "{controller_alias}",
+    "tooltip-format-connected": "{device_alias}\n{device_battery_percentage}%",
+    "on-click": "blueman-manager"
   },
-  "idle_inhibitor": {
-    "format": "{icon}",
+  "network": {
+    "interval": 2,
+    "format-wifi": "󰖩  󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}",
+    "format-ethernet": "󰈀  󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}",
+    "format-disconnected": "󰖪",
+    "tooltip-format-wifi": "{essid}\n{signalStrength}%  {ipaddr}",
+    "tooltip-format-ethernet": "{ifname}  {ipaddr}",
+    "tooltip-format-disconnected": "Disconnected",
+    "on-click": "nm-connection-editor"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟",
+    "format-bluetooth": "{icon} {volume}%",
     "format-icons": {
-      "activated": " "
-    },
-    "temperature": {
-      "critical-threshold": 80,
-      "format": "{temperatureC}°C {icon}",
-      "format-icons": [
-        "",
-        "",
-        ""
+      "headphone": "󰋋",
+      "headset": "󰋎",
+      "hands-free": "󰋐",
+      "default": [
+        "󰕿",
+        "󰖀",
+        "󰕾"
       ]
-    }
+    },
+    "scroll-step": 2,
+    "on-click": "pavucontrol",
+    "tooltip-format": "{desc}"
   },
   "backlight": {
+    "device": "amdgpu_bl1",
     "format": "{icon} {percent}%",
     "format-icons": [
       "󰃞",
+      "󰃟",
       "󰃠"
     ],
-    "on-scroll-up": "light -A 1",
-    "on-scroll-down": "light -U 1"
+    "on-scroll-up": "brightnessctl set 5%+",
+    "on-scroll-down": "brightnessctl set 5%-",
+    "on-click": "$HOME/.config/waybar/scripts/brightness-menu.sh",
+    "tooltip": false
   },
   "battery": {
+    "interval": 30,
     "states": {
       "warning": 30,
       "critical": 15
     },
+    "events": {
+      "on-discharging-warning": "notify-send -a Waybar -u normal -i battery-caution 'Battery low' 'Plug in your charger.'",
+      "on-discharging-critical": "notify-send -a Waybar -u critical -i battery-caution 'Battery critical' 'Plug in your charger now.'"
+    },
     "format": "{icon} {capacity}%",
-    "tooltip-format": "{timeTo}, {capacity}%",
     "format-charging": "󰂄 {capacity}%",
-    "on-click-middle": "adios --ab",
-    "format-plugged": " ",
-    "format-alt": "{time} {icon}",
+    "format-plugged": "󰂄 {capacity}%",
+    "tooltip-format": "{timeTo}  {capacity}%",
     "format-icons": [
-      "",
-      "",
-      "",
-      "",
-      ""
+      "󰂎",
+      "󰁺",
+      "󰁻",
+      "󰁼",
+      "󰁽",
+      "󰁾",
+      "󰁿",
+      "󰂀",
+      "󰂁",
+      "󰂂",
+      "󰁹"
     ]
-  },
-  "network": {
-    "interface": "wlan0",
-    "interval": 10,
-    "format-wifi": "󰖩 {essid} {bandwidthDownBytes}",
-    "format-ethernet": "{ifname}: {ipaddr}/{cidr}  ",
-    "format-linked": "{ifname} (No IP)  ",
-    "format-disconnected": "睊 ",
-    "format-alt": "{ifname}: {ipaddr}/{cidr}",
-    "tooltip-format": "{essid} {signalStrength}%"
-  },
-  "pulseaudio": {
-    "format": "{volume}% {icon}",
-    "format-bluetooth": "{volume}% {icon} ",
-    "format-muted": "",
-    "format-icons": {
-      "headphone": "",
-      "hands-free": "󰋐",
-      "headset": "󰋍",
-      "phone": "",
-      "portable": "",
-      "car": "",
-      "default": [
-        "",
-        ""
-      ]
-    },
-    "scroll-step": 1,
-    "on-click": "pavucontrol",
-    "ignored-sinks": [
-      "Easy Effects Sink"
-    ]
-  },
-  "custom/media": {
-    "format": "{icon} {}",
-    "return-type": "json",
-    "max-length": 40,
-    "format-icons": {
-      "spotify": " ",
-      "default": " "
-    },
-    "escape": true,
-    "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null",
-    "on-click": "playerctl play-pause"
-  },
-  "custom/fans": {
-    "format": "{}",
-    "exec": "$HOME/.config/waybar/fans.sh",
-    "escape": true,
-    "restart-interval": 10
-  },
-  "custom/arch": {
-    "format": "{icon}",
-    "on-click": "sirula",
-    "return-type": "json",
-    "format-icons": {
-      "arch": " ",
-      "default": " "
-    }
   },
   "custom/notification": {
-    "escape": true,
     "exec": "swaync-client -swb",
     "exec-if": "which swaync-client",
-    "format": " {icon} ",
-    "format-icons": {
-      "dnd-inhibited-none": "󰂚<sup></sup>",
-      "dnd-inhibited-notification": "󰂚<span foreground='#f38ba8'><sup></sup></span>",
-      "dnd-none": "󰂛",
-      "dnd-notification": "󰂛<span foreground='#f38ba8'><sup></sup></span>",
-      "inhibited-none": "󰂚<sup>󰜺</sup>",
-      "inhibited-notification": "󰵙<span foreground='#f38ba8'><sup></sup></span>",
-      "none": "󰂚<span color='#6c7086'><sup></sup></span>",
-      "notification": "󰂚<span foreground='#f38ba8'><sup></sup></span>"
-    },
-    "on-click": "sleep 0.1 && swaync-client -t -sw",
-    "on-click-right": "sleep 0.1 && swaync-client -d -sw",
     "return-type": "json",
+    "format": "{icon}",
+    "format-icons": {
+      "none": "󰂚",
+      "notification": "󰂚",
+      "dnd-none": "󰂛",
+      "dnd-notification": "󰂛",
+      "inhibited-none": "󰂚",
+      "inhibited-notification": "󰂚",
+      "dnd-inhibited-none": "󰂛",
+      "dnd-inhibited-notification": "󰂛"
+    },
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
     "tooltip": false
   },
-  "group/notifications": {
-    "orientation": "horizontal",
-    "modules": [
-      "pulseaudio",
-      "custom/notification",
-      "battery",
-      "network"
-    ]
+  "tray": {
+    "icon-size": 18,
+    "spacing": 8
   },
-  "custom/updates": {
-    "format": "{icon} {}",
-    "return-type": "json",
-    "format-icons": {
-      "has-updates": "󱍷",
-      "updated": "󰂪"
-    },
-    "exec-if": "which waybar-module-pacman-updates",
-    "exec": "waybar-module-pacman-updates"
+  "clock#date": {
+    "interval": 60,
+    "format": "{:%a %d %b}",
+    "tooltip-format": "{:%A %d %B %Y}",
+    "on-click": "yad --calendar --undecorated --skip-taskbar --close-on-unfocus --mouse --width 260 --height 220 --css=$HOME/.config/waybar/scripts/calendar.css"
   },
-  "custom/wl-gammarelay-temperature": {
-    "format": "{} ",
-    "exec": "wl-gammarelay --subscribe Temperature",
-    "on-scroll-up": "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateTemperature n +100",
-    "on-scroll-down": "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateTemperature n -100"
+  "clock#time": {
+    "interval": 10,
+    "format": "{:%H:%M}",
+    "tooltip-format": "{:%A %d %B %Y}",
+    "on-click": "yad --calendar --undecorated --skip-taskbar --close-on-unfocus --mouse --width 260 --height 220 --css=$HOME/.config/waybar/scripts/calendar.css"
   },
-  "custom/wl-gammarelay-brightness": {
-    "format": "{} ",
-    "exec": "wl-gammarelay --subscribe Brightness",
-    "on-scroll-up": "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateBrightness d +0.02",
-    "on-scroll-down": "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateBrightness d -0.02"
+  "sway/window": {
+    "format": "{title}",
+    "max-length": 50
+  },
+  "memory": {
+    "interval": 10,
+    "format": "󰍛 {used:0.1f}/{total:0.1f}G"
   }
 }

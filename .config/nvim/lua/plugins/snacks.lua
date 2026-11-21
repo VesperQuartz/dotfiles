@@ -1,4 +1,3 @@
--- local snacks = require("folke/snacks.nvim")
 return {
 	"folke/snacks.nvim",
 	priority = 1000,
@@ -29,6 +28,20 @@ return {
 		words = { enabled = true },
 	},
 	keys = {
+		{
+			"<leader>gg",
+			function()
+				Snacks.lazygit.open()
+			end,
+			desc = "Open LazyGit",
+		},
+		{
+			"<leader>gl",
+			function()
+				Snacks.lazygit.log()
+			end,
+			desc = "LazyGit Log",
+		},
 		{
 			"<leader>gi",
 			function()

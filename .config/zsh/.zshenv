@@ -1,3 +1,4 @@
+export ANDROID_HOME=${HOME}/Android/Sdk
 export PATH="$PATH:/home/brown/.config/.foundry/bin"
 export PATH="$PATH:/home/brown/.config/.foundry/bin"
 export PATH="$PATH:/home/brown/.config/.foundry/bin"
@@ -38,9 +39,8 @@ export XDG_PICTURES_DIR=/home/brown/Pictures/
 export XDG_STATE_HOME=${XDG_STATE_HOME:="$HOME/.local/state"}
 . "/home/brown/.local/share/cargo/env"
 PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
-export ANDROID_HOME=${HOME}/Android/Sdk
-export ANDROID_AVD_HOME=/home/brown/.var/app/com.google.AndroidStudio/config/.android/avd
 export ANDROID_EMULATOR_HOME=/home/brown/Android/Sdk/emulator
+export ANDROID_AVD_HOME=/home/brown/.android/avd
 export PATH=$PATH:$ANDROID_HOME/emulator
 export PATH=$PATH:$ANDROID_HOME/platform-tools
 export ANDROID_SDK_ROOT=${HOME}/Android/Sdk
@@ -85,7 +85,7 @@ export MVN_HOME=/home/brown/Maven
 export MYSQL_HISTFILE="$XDG_DATA_HOME"/mysql_history
 export NMAP_SCRIPT=/usr/share/nmap/scripts
 export NODE=/home/brown/node/bin
-export NODE_OPTIONS="--max-old-space-size=16384"
+export NODE_OPTIONS="--max-old-space-size=31384 --localstorage-file=/home/brown/.localstorage"
 export ADB_TRACE=0
 export NODE_REPL_HISTORY="$XDG_DATA_HOME"/node_repl_history
 export HISTSIZE=1000000000
@@ -106,7 +106,7 @@ export XAUTHORITY="$XDG_RUNTIME_DIR"/Xauthority
 export ZDOTDIR="$HOME"/.config/zsh
 export ZSH="/home/brown/.oh-my-zsh"
 export AWT_TOOLKIT=MToolkit
-# export JDK_JAVA_OPTIONS='-Dawt.useSystemAAFontSettings=on -Dswing.aatext=true -Dswing.defaultlaf=com.sun.java.swing.plaf.gtk.GTKLookAndFeel'
+export ANDROID_SDK_HOME=/home/brown/Android/Sdk
 export PATH=$HOME/bin:/usr/local/bin:$PATH
 export QT5=/usr/local/qt5/bin
 export QT_SCALE_FACTOR=1.2
@@ -128,7 +128,7 @@ export ZELLIJ_AUTO_ATTACH="true"
 export DOCKER_BUILDKIT=1
 export XDG_CACHE_HOME=$HOME/.cache
 export DPRINT=/home/brown/.dprint/bin/
-export PATH="/home/brown/.local/share/solana/install/active_release/bin:$SCRIPTS:$DPRINT:$HOME/.amplify/bin:$PATH"
+export PATH="/home/brown/.local/share/solana/install/active_release/bin:/home/brown/.local/share/gem/ruby/3.4.0/bin:$SCRIPTS:$DPRINT:$HOME/.amplify/bin:$PATH"
 export PATH=$PATH:/home/brown/.pulumi/bin:/home/brown/.daml/bin
 export BROWSER=zen-browser
 export MANPAGER='nvim +Man!'
@@ -136,6 +136,9 @@ export UV_THREADPOOL_SIZE=12
 export CLOUDSDK_PYTHON=/usr/bin/python
 export ENCORE_INSTALL="/home/brown/.encore"
 export PATH="$ENCORE_INSTALL/bin:$PATH"
+export XDG_DATA_DIRS="/var/lib/flatpak/exports/share:$XDG_DATA_DIRS"
+export LANG=C.UTF-8
+export LC_ALL=C.UTF-8
 
 # opencode
 export PATH=/home/brown/.opencode/bin:/home/brown/.nub/bin:$PATH
@@ -147,5 +150,14 @@ export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
 export PATH=$PATH:$ANDROID_HOME/tools
 export PATH=$PATH:$ANDROID_HOME/tools/bin
 
+
+export PATH=$PATH:$ADROID_SDK_HOME/emulator
+export PATH=$PATH:$ADROID_SDK_HOME/platform-tools
+export PATH=$PATH:$ADROID_SDK_HOME/cmdline-tools/latest/bin
+export PATH=$PATH:$ADROID_SDK_HOME/tools
+export PATH=$PATH:$ADROID_SDK_HOME/tools/bin
+
 # Vite+ bin (https://viteplus.dev)
 . "$HOME/.vite-plus/env"
+
+  export PATH='/home/brown/.hutch/bin':"$PATH"

@@ -1,8 +1,7 @@
-	return {
+return {
 	"saghen/blink.cmp",
 	event = { "InsertEnter", "CmdlineEnter" },
 	dependencies = {
-		"echasnovski/mini.snippets",
 		"joelazar/blink-calc",
 		"bydlw98/blink-cmp-env",
 		{ "echasnovski/mini.icons", version = false },
@@ -10,14 +9,13 @@
 			"supermaven-inc/supermaven-nvim",
 			dependencies = { "huijiro/blink-cmp-supermaven" },
 			opts = {
-				-- @NOTE: the comment bellow say: only cmp (not blink.cmp) can handle the inline completion for now if disable on supermaven-nvim and maybe wrong comment.
-				snippets = { preset = "mini_snippets" },
-				disable_inline_completion = true, -- disables inline completion for use with cmp
-				disable_keymaps = false, -- disables built in keymaps for more manual control with blink.cmp
+				-- Inline (ghost text) completion is handled by supermaven-nvim itself;
+				-- blink-cmp-supermaven provides the supermaven source for the blink menu.
+				disable_keymaps = false,
 				keymaps = {
-					accept_suggestion = nil,
-					clear_suggestion = nil,
-					accept_word = "<C-f>",
+					accept_suggestion = "<Tab>",
+					clear_suggestion = "<C-]>",
+					accept_word = "<C-j>",
 				},
 			},
 		},
@@ -31,8 +29,6 @@
 			preset = "enter",
 			["<S-Tab>"] = { "select_prev", "fallback" },
 			["<Tab>"] = { "select_next", "fallback" },
-			["<A-l>"] = { "snippet_forward", "fallback" },
-			["<A-h>"] = { "snippet_backward", "fallback" },
 		},
 
 		completion = {
@@ -48,7 +44,6 @@
 						kind_icon = {
 							text = function(ctx)
 								local kind_icon, _, _ = MiniIcons.get("lsp", ctx.kind)
-								print(ctx.kind)
 								if ctx.kind == "Snippet" then
 									ctx.label_description = "Snippet"
 									return ""
@@ -90,7 +85,7 @@
 
 		signature = { window = { border = "single" }, enabled = false },
 		sources = {
-			default = { "supermaven", "lazydev", "lsp", "buffer", "path", "snippets", "env", "calc" },
+			default = { "supermaven", "lazydev", "lsp", "buffer", "path", "env", "calc" },
 			per_filetype = { codecompanion = { "codecompanion" } },
 			providers = {
 				env = {
@@ -100,10 +95,6 @@
 						show_braces = false,
 						show_documentation_window = true,
 					},
-				},
-				snippets = {
-					min_keyword_length = 2,
-					max_items = 15,
 				},
 				buffer = {
 					min_keyword_length = 5,

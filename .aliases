@@ -6,6 +6,7 @@ alias linkedin="echo https://www.linkedin.com/in/abdulwaheed-j-64561494|wl-copy"
 alias kssh="kitty +kitten ssh"
 alias zshconfig="helix ~/.config/zsh/.zshrc"
 alias less="less -Q"
+alias hx="helix"
 alias man='man -P "less -Q"'
 alias kshow='kitty +kitten icat'
 alias c='clear'

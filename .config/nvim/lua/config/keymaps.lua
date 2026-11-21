@@ -30,9 +30,8 @@ map({ "n", "v" }, "<space>ca", ":FzfLua lsp_code_actions<CR>", opts)
 map("n", "<space>gr", ":FzfLua lsp_references<CR>", opts)
 map("n", "gr", ":FzfLua lsp_references<CR>", opts)
 map("n", "<space>f", function()
-	vim.lsp.buf.format({ async = true })
-end)
-map("n", "<C-p>", ":BufferPick<CR>", opts)
+	require("conform").format({ async = true, lsp_format = "fallback" })
+end, { desc = "Format buffer (conform)" })
 map("n", "<C-h>", "<C-w>h", { silent = true })
 map("n", "<C-j>", "<C-w>j", { silent = true })
 map("n", "<C-k>", "<C-w>k", { silent = true })
@@ -48,11 +47,6 @@ map("n", "<leader>fl", ":FzfLua loclist<CR>", opts)
 map("n", "<leader>fp", ":FzfLua grep_project<CR>", opts)
 map("n", "<leader>fd", ":FzfLua diagnostics_document<CR>", opts)
 map("n", "<space>fd", ":FzfLua diagnostics_workspace<CR>", opts)
-
--- Sort automatically by...
-map("n", "<Space>bb", ":BufferOrderByBufferNumber<CR>", opts)
-map("n", "<Space>bd", ":BufferOrderByDirectory<CR>", opts)
-map("n", "<Space>bl", ":BufferOrderByLanguage<CR>", opts)
 
 -- Buffer movement
 map("n", "<leader>ll", ":ls<CR>", opts)
@@ -82,7 +76,6 @@ map("v", ">", ">gv", { silent = true })
 
 -- turn off search highlighting with <CR> (carriage-return)
 map("n", "<CR>", ":nohlsearch<CR><CR>", opts)
-map("n", "<F14>", ":NvimTreeToggle()<CR>", opts)
 -- map("n", "<S-F1>", function()
 -- 	require("mini.files").open()
 -- end)
@@ -103,9 +96,6 @@ map("n", "<leader>sl", ":SessionLoad<CR>", opts)
 --map("n", "ff", "vim.lsp.buf.formatting()<CR>", opts)
 --map("n", "<leader>s", "vim.lsp.buf.formatting()<CR>", opts)
 --
-map("n", "<leader>rr", ":Rest run<CR>", {})
-map("n", "<leader>rl", ":Rest run last<CR>", {})
-
 -- Jumping
 map("n", "<leader>nb", "<C-o>", opts)
 
@@ -124,6 +114,15 @@ map("n", "<leader>qs", function()
 	require("persistence").load()
 end)
 
+-- kulala
+map("n", "<leader>rr", function()
+	require("kulala").run()
+end)
+
+map("n", "<leader>ra", function()
+	require("kulala").run_all()
+end)
+
 -- select a session to load
 map("n", "<leader>qS", function()
 	require("persistence").select()
@@ -139,9 +138,23 @@ map("n", "<leader>qd", function()
 	require("persistence").stop()
 end)
 
-map({ "n", "v" }, "<C-a>", ":CodeCompanionActions<cr>", { noremap = true, silent = true })
-map({ "n", "v" }, "<LocalLeader>a", ":CodeCompanionChat Toggle<cr>", { noremap = true, silent = true })
-map("v", "ga", ":CodeCompanionChat Add<cr>", { noremap = true, silent = true })
-map({ "n", "v" }, "<leader>aa", ":CodeCompanionChat Toggle<cr>", { noremap = true, silent = true })
+map({ "n", "v" }, "<C-a>", ":CodeCompanionActions<cr>", opts)
+map({ "n", "v" }, "<LocalLeader>a", ":CodeCompanionChat Toggle<cr>", opts)
+map("v", "ga", ":CodeCompanionChat Add<cr>", opts)
+map({ "n", "v" }, "<leader>aa", ":CodeCompanionChat Toggle<cr>", opts)
+map("n", "<leader>fn", ":Noice fzf<CR>", opts)
+map("n", "-", "ddp", opts)
+map("i", "<C-d>", "<esc>ddi", opts)
+map("n", "_", "dd<S-o><esc><S-p><S-j>", opts)
+map("i", "<C-u>", "<esc>vaw<S-u>wa", opts)
+map("n", "<C-u>", "vaw<S-u>w", opts)
+map("n", "<leader>ev", ":vsplit $MYVIMRC<cr>", opts)
+-- map({ "n", "v", "i" }, "<Up>", "<nop>", opts)
+-- map({ "n", "v", "i" }, "<Down>", "<nop>", opts)
+-- map({ "n", "v", "i" }, "<Left>", "<nop>", opts)
+-- map({ "n", "v", "i" }, "<Right>", "<nop>", opts)
 
-map("n", "<leader>fn", ":Noice fzf<CR>", { noremap = true, silent = true })
+-- Map it to your shortcut
+map("n", "<leader>fx", "<cmd>FzfFilesOrCreate<CR>", {
+	desc = "Fzf-lua: Contextual Create File",
+})

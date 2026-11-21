@@ -60,7 +60,12 @@ vim.opt.foldlevel = 99
 vim.o.pumborder = "rounded"
 vim.o.pummaxwidth = 40
 vim.treesitter.language.register("markdown", "mdx")
-local color = { "kanagawa", "habamax", "catppuccin", "catppuccin-mocha", "tokyonight", "dracula", "rose-pine-moon" }
+-- Seed the RNG properly: the first draws of math.random after a time-based
+-- seed are biased, so some themes would almost never be picked.
+math.randomseed(vim.uv.hrtime() % 2^31)
+math.random()
+math.random()
+local color = { "kanagawa", "habamax", "catppuccin", "catppuccin-mocha", "tokyonight", "dracula", "rose-pine-moon", "nightfox" }
 vim.cmd.colorscheme(color[math.random(#color)])
 vim.o.cmdheight = 4
 vim.opt.shortmess:append("atI")

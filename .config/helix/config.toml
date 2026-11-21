@@ -1,25 +1,47 @@
 theme = "rose_pine_moon"
 
 [editor]
+default-yank-register = "+"
 bufferline = "multiple"
 line-number = "relative"
-mouse = false
+mouse = true
 auto-save = true
 auto-format = true
 completion-replace = true
 true-color = true
-color-modes= true
+color-modes = true
 cursorline = true
+gutters = ["diagnostics", "diff", "line-numbers", "spacer"]
+rulers = [100]
+atomic-save = true
+popup-border = "all"
+end-of-line-diagnostics = "hint"
+
+[editor.indent-guides]
+render = true
+character = "╎"
+
+[editor.inline-diagnostics]
+cursor-line = "warning"
+
+[editor.smart-tab]
+enable = true
+
+[editor.soft-wrap]
+enable = true
 
 [editor.statusline]
 mode.normal = "NORMAL"
 mode.insert = "INSERT"
 mode.select = "SELECT"
-right = ["diagnostics", "selections", "register", "position", "file-encoding", "version-control"]
+left = ["mode", "spinner", "file-name", "total-line-numbers"]
+center = ["version-control"]
+right = ["diagnostics", "selections", "register", "position-percentage", "position", "file-encoding"]
 
 [editor.lsp]
 display-messages = true
 display-inlay-hints = true
+auto-signature-help = true
 
 [editor.cursor-shape]
 insert = "bar"
@@ -28,3 +50,26 @@ select = "underline"
 
 [editor.file-picker]
 hidden = false
+
+[keys.insert]
+j = { k = "normal_mode" }
+
+[keys.normal]
+G = "goto_last_line"
+X = "extend_line_up"
+"$" = "goto_line_end"
+"0" = "goto_line_start"
+"*" = ["search_selection_detect_word_boundaries", "search_next"]
+"#" = ["search_selection_detect_word_boundaries", "search_prev"]
+C-r = ":config-reload"
+S-r = ":config-open"
+C-t = ":sh setsid wezterm start --cwd . &"
+
+[keys.select]
+G = "extend_to_last_line"
+X = "extend_line_up"
+"$" = "extend_to_line_end"
+"0" = "extend_to_line_start"
+
+[keys.normal.space]
+i = ":toggle lsp.display-inlay-hints"

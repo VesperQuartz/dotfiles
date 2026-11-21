@@ -10,6 +10,15 @@ return {
 				filter = { event = "msg_showmode" },
 				opts = { skip = true },
 			},
+			{
+				-- supermaven-nvim warns about missing nvim-cmp, but we use
+				-- blink-cmp-supermaven, so the nvim-cmp source is not needed.
+				filter = {
+					event = "notify",
+					find = "nvim-cmp is not available",
+				},
+				opts = { skip = true },
+			},
 		},
 		messages = {
 			view = "mini",
