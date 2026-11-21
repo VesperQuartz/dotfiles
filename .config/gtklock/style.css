@@ -1,0 +1,143 @@
+@define-color tn-bg #0b0d1a;
+@define-color tn-base #1a1b26;
+@define-color tn-text #c0caf5;
+@define-color tn-muted #a9b1d6;
+@define-color tn-faint #565f89;
+@define-color tn-accent #7aa2f7;
+@define-color tn-accent-hover #89b4fa;
+@define-color tn-accent-active #6a90e0;
+@define-color tn-error #f7768e;
+@define-color tn-warning #e0af68;
+
+window {
+	background-color: @tn-bg;
+	background-image: url("/home/brown/.config/gtklock/background.jpg");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	color: @tn-text;
+	font-family: "Noto Sans";
+	font-size: 15px;
+}
+
+#window-box,
+#info-box,
+#time-box {
+	background: transparent;
+}
+
+#clock-label {
+	font-family: "Iosevka Nerd Font";
+	font-size: 96pt;
+	font-weight: 300;
+	color: @tn-text;
+	letter-spacing: 2px;
+}
+
+window.focused:not(.hidden) #clock-label {
+	font-size: 56pt;
+}
+
+#date-label {
+	font-size: 20px;
+	color: @tn-muted;
+	letter-spacing: 0.4px;
+	margin-top: 2px;
+}
+
+window.focused:not(.hidden) #date-label {
+	font-size: 16px;
+}
+
+#card {
+	background-color: rgba(26, 27, 38, 0.78);
+	border: 1px solid rgba(122, 162, 247, 0.18);
+	border-radius: 22px;
+	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+#body-grid {
+	background: transparent;
+	margin: 22px 26px 20px 24px;
+}
+
+#input-label {
+	color: @tn-muted;
+	font-size: 14px;
+	margin-right: 4px;
+}
+
+#input-field {
+	min-height: 46px;
+	padding: 0 12px;
+	border-radius: 12px;
+	border: 1px solid rgba(192, 202, 245, 0.12);
+	background-color: rgba(255, 255, 255, 0.06);
+	background-image: none;
+	color: @tn-text;
+	caret-color: @tn-accent;
+	font-size: 15px;
+	box-shadow: none;
+}
+
+#input-field:focus {
+	border-color: @tn-accent;
+	box-shadow: 0 0 0 3px rgba(122, 162, 247, 0.16);
+}
+
+#unlock-button {
+	min-height: 42px;
+	padding: 0 22px;
+	border: none;
+	border-radius: 10px;
+	background-color: @tn-accent;
+	background-image: none;
+	color: #16161e;
+	font-weight: 600;
+	text-shadow: none;
+	box-shadow: none;
+}
+
+#unlock-button:hover {
+	background-color: @tn-accent-hover;
+}
+
+#unlock-button:active {
+	background-color: @tn-accent-active;
+}
+
+#unlock-button:focus {
+	box-shadow: 0 0 0 3px rgba(122, 162, 247, 0.28);
+}
+
+#message-box label {
+	color: @tn-muted;
+	font-size: 13px;
+}
+
+#error-label {
+	color: @tn-error;
+	font-size: 13px;
+}
+
+#warning-label {
+	color: @tn-warning;
+	font-size: 13px;
+}
+
+#parallel-auth-revealer {
+	margin-top: 2px;
+}
+
+#parallel-auth-icon {
+	color: @tn-accent;
+}
+
+#parallel-auth-label {
+	font-size: 12px;
+	color: @tn-muted;
+}
+
+#parallel-auth-label.error {
+	color: @tn-error;
+}
