@@ -1,0 +1,4 @@
+^/\.zshenv$
+^/\.git$
+^/\.gitignore$
+^/\.stow-local-ignore$
