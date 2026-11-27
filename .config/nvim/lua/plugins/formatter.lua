@@ -5,7 +5,7 @@ return {
 		{
 			"<leader>l",
 			function()
-				require("conform").format({ async = true, lsp_format = "fallback" })
+				require("conform").format({ async = true })
 			end,
 			mode = "",
 			desc = "[F]ormat buffer",
@@ -13,87 +13,76 @@ return {
 	},
 	opts = {
 		notify_on_error = false,
-		format_on_save = function(bufnr)
-			return {
-				timeout_ms = 3000,
-				lsp_format = "fallback",
-			}
-		end,
+		format_on_save = {
+			timeout_ms = 3000,
+			lsp_format = "fallback",
+		},
+		default_format_opts = {
+			lsp_format = "fallback",
+			filter = function(client)
+				return client.name ~= "tsc"
+			end,
+		},
 		formatters_by_ft = {
 			http = { "kulala" },
 			lua = { "stylua" },
 			awk = { "awk" },
-			go = { "gofmt", lsp_format = "fallback" },
+			go = { "gofmt" },
 			css = { "biome" },
-			json = { "biome" },
 			jsonc = { "biome" },
-			javascript = { "oxlint", "oxfmt" },
-			typescript = { "oxlint", "oxfmt" },
-			javascriptreact = { "oxlint", "oxfmt" },
-			typescriptreact = { "oxlint", "oxfmt" },
-
-			-- javascriptreact = { "biome", "biome-organize-imports" },
-			-- typescriptreact = { "biome", "biome-organize-imports" },
-			-- javascript = { "biome", "biome-organize-imports" },
-			-- typescript = { "biome", "biome-organize-imports" },
-			typst = { lsp_format = "fallback" },
-			rust = { "rustfmt", "dioxus", lsp_format = "fallback" },
-			proto = { "buf", lsp_format = "fallback" },
-			tex = { "latexindent", args = "-w" },
-			caddyfile = { "caddyfile" },
-			xml = { "xmllint", args = "--tabs" },
-			solidity = { "forge", lsp_format = "fallback" },
+			javascript = { "oxfmt" },
+			javascriptreact = { "oxfmt" },
+			typescript = { "oxfmt" },
+			typescriptreact = { "oxfmt" },
+			json = { "oxfmt" },
+			vue = { "oxfmt" },
+			typst = {}, -- Uses default_format_opts.lsp_format = "fallback"
+			rust = { "rustfmt", "dioxus" },
+			proto = { "buf" },
+			tex = { "latexindent" },
+			caddyfile = { "caddy" },
+			xml = { "xmllint" },
+			solidity = { "forge_fmt" },
 			python = { "black" },
 			["_"] = { "trim_whitespace" },
 		},
 	},
 	config = function(_, opts)
+		local util = require("conform.util")
+
 		opts.formatters = {
+			oxfmt = {
+				command = "./node_modules/.bin/vp",
+				args = { "fmt", "--stdin-filepath", "$FILENAME" },
+			},
 			kulala = {
 				command = "kulala-fmt",
 				args = { "format", "$FILENAME" },
 				stdin = false,
 			},
-			proto = {
-				command = "buf",
-				args = { "format", "$FILENAME" },
+			vp_fmt = {
+				command = util.from_node_modules("vp"),
+				args = { "fmt", "--stdin-filepath", "$FILENAME" },
 				stdin = true,
-				require_cwd = true,
-				cwd = require("conform.util").root_file({ ".git" }),
-				exit_codes = { 1 },
+				cwd = util.root_file({ "vite.config.ts", "vite.config.js", "package.json", ".git" }),
 			},
-			xml = {
-				command = "xmllint",
-				args = { "--format", "$FILENAME" },
-				stdin = true,
-				require_cwd = true,
-				cwd = require("conform.util").root_file({ ".git" }),
-				exit_codes = { 1 },
+			latexindent = {
+				prepend_args = { "-w" },
 			},
-			caddyfile = {
-				command = "caddy",
-				args = { "fmt", "$FILENAME" },
-				stdin = true,
-				require_cwd = true,
-				cwd = require("conform.util").root_file({ "Caddyfile" }),
-				exit_codes = { 1 },
-			},
-			forge = {
-				command = "forge",
-				args = { "fmt", "$FILENAME" },
-				stdin = false,
-				require_cwd = true,
-				cwd = require("conform.util").root_file({ "foundry.toml", "remappings.txt" }),
+			xmllint = {
+				prepend_args = { "--tabs" },
 			},
 			dioxus = {
 				command = "dx",
 				args = { "fmt", "--file", "$FILENAME" },
 				stdin = false,
 				require_cwd = true,
-				cwd = require("conform.util").root_file({ "Dioxus.toml" }),
+				cwd = util.root_file({ "Dioxus.toml" }),
 			},
 		}
+
 		require("conform").setup(opts)
+
 		vim.api.nvim_create_autocmd("FileType", {
 			pattern = "json",
 			callback = function(ev)

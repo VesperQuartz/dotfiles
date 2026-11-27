@@ -102,6 +102,7 @@ vim.lsp.config("tsc", {
 		["js/ts"] = {
 			tsc = {
 				autoDetect = "off",
+				documentFormattingProvider = false,
 			},
 			inlayHints = {
 				parameterNames = {

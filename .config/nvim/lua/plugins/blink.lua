@@ -86,7 +86,7 @@ return {
 		signature = { window = { border = "single" }, enabled = false },
 		sources = {
 			default = { "supermaven", "lazydev", "lsp", "buffer", "path", "env", "calc" },
-			per_filetype = { codecompanion = { "codecompanion" } },
+			per_filetype = { codecompanion = { "codecompanion" }, opencode_ask = { "lsp", "buffer" } },
 			providers = {
 				env = {
 					name = "Env",
