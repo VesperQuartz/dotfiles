@@ -136,7 +136,7 @@ export UV_THREADPOOL_SIZE=12
 export CLOUDSDK_PYTHON=/usr/bin/python
 export ENCORE_INSTALL="/home/brown/.encore"
 export PATH="$ENCORE_INSTALL/bin:$PATH"
-export XDG_DATA_DIRS="/var/lib/flatpak/exports/share:$XDG_DATA_DIRS"
+export XDG_DATA_DIRS="/var/lib/flatpak/exports/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 export LANG=C.UTF-8
 export LC_ALL=C.UTF-8
 

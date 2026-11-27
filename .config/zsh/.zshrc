@@ -55,7 +55,6 @@ export EDITOR=nvim
 
 # ─── Java/WM ──────────────────────────────────────────────────────────────────
 export _JAVA_AWT_WM_NONREPARENTING=1
-export XDG_CURRENT_DESKTOP=Unity
 wmname LG3D
 
 # ─── Misc env ─────────────────────────────────────────────────────────────────
