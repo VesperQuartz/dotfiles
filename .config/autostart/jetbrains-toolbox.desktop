@@ -1,4 +1,5 @@
 [Desktop Entry]
+Hidden=true
 Icon=jetbrains-toolbox
 Exec=/home/brown/.local/share/JetBrains/Toolbox/bin/jetbrains-toolbox --minimize
 Version=1.0

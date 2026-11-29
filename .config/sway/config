@@ -231,7 +231,6 @@ for_window [class="^Spotify$"] opacity $opacity, floating enable, resize set 760
 
 for_window [app_id="^org.wezfurlong.wezterm$"] swallow [app_id=".*"]
 
-exec nm-applet --indicator
 exec swaync
 
 ### Key bindings
