@@ -1,0 +1,19 @@
+[general]
+mod_key = "Super"
+xwayland = true
+show_cheatsheet = true
+autostart = [
+  "noctalia",
+  "wezterm",
+  "zen-browser",
+  "pkill -f /home/brown/.config/sway/scripts/audio; /home/brown/.config/sway/scripts/audio",
+  "bash /home/brown/n8nsetup",
+  "systemctl --user import-environment DISPLAY WAYLAND_DISPLAY",
+  "kdeconnect-indicator",
+  "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
+  "dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
+]
+
+[events]
+lid_close = "umbriel msg output-disable eDP-1"
+lid_open = "umbriel msg output-enable eDP-1"

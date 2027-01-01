@@ -23,4 +23,6 @@ git:
   diffRenderers:
     - colorArg: never
       command: delta --dark --paging=never
-  branchLogCmd: "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium --oneline {{branchName}} --"
+  branchLogs:
+    - customLogCommand: "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium --oneline {{branchName}} --"
+    - {}

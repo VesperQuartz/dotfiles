@@ -9,13 +9,21 @@
 		"auto": true
 	},
 	"plugins": [
-		"/home/brown/Code/true-mem/dist",
-		"/home/brown/Code/opencode-dcp/dist/",
+		"opencode-mem@latest",
 		"/home/brown/.local/share/opencode/jevvy-patched/node_modules/@jevvy/permissions",
-		"basemind-opencode@latest"
+		"basemind-opencode@latest",
+		"@mohak34/opencode-notifier@latest"
 	],
 	"lsp": true,
 	"update": "auto",
+	"experimental": {
+		"image_generate": {
+			"model": {
+				"providerID": "muse-image-2.0",
+				"model": "Muse Image 2"
+			}
+		}
+	},
 	"providers": {
 		"tokenharbor": {
 			"package": "aisdk:@ai-sdk/openai-compatible",
@@ -187,11 +195,6 @@
 					"https://mcp.tavily.com/mcp/?tavilyApiKey={file:~/.secrets/tavily}"
 				]
 			},
-			"firebase": {
-				"type": "local",
-				"environment": {},
-				"command": ["bunx", "-y", "firebase-tools@latest", "mcp"]
-			},
 			"github": {
 				"type": "local",
 				"command": ["bunx", "-y", "@modelcontextprotocol/server-github"],
@@ -210,16 +213,16 @@
 				"type": "local",
 				"command": ["bunx", "-y", "shadcn@latest", "mcp"]
 			},
+			"Sentry": {
+				"type": "remote",
+				"url": "https://mcp.sentry.dev/mcp"
+			},
 			"Channel3": {
 				"type": "remote",
 				"url": "https://mcp.trychannel3.com/",
 				"headers": {
 					"X-API-Key": "{file:~/.secrets/channel3}"
 				}
-			},
-			"mcp-pandoc": {
-				"type": "local",
-				"command": ["uvx", "mcp-pandoc"]
 			},
 			"better-design": {
 				"type": "remote",
@@ -243,13 +246,13 @@
 					"@modelcontextprotocol/server-sequential-thinking"
 				]
 			},
-			// "kernel": {
-			// 	"type": "local",
-			// 	"command": ["bunx", "-y", "mcp-remote", "https://mcp.onkernel.com/mcp"]
-			// },
 			"notion": {
 				"type": "remote",
 				"url": "https://mcp.notion.com/mcp"
+			},
+			"Neon": {
+				"type": "remote",
+				"url": "https://mcp.neon.tech/mcp"
 			}
 		}
 	}

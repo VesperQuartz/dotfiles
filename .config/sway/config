@@ -49,10 +49,10 @@ bindswitch --locked lid:on output eDP-1 disable
 bindswitch --locked lid:off output eDP-1 enable
 
 input "type:touchpad" {
-    dwt enabled
+    dwt disabled
     accel_profile adaptive
     drag_lock disabled
-    dwtp enabled
+    dwtp disabled
     tap enabled
     natural_scroll enabled
     middle_emulation enabled

@@ -1,0 +1,56 @@
+[appearance]
+border_width = 3
+outer_border_width = 0
+corner_radius = 12
+prefer_no_csd = true
+
+[appearance.blur]
+enabled = true
+optimized = true
+passes = 2
+radius = 3
+noise = 0.02
+brightness = 0.9
+contrast = 0.9
+saturation = 1.1
+
+[appearance.shadow]
+enabled = true
+
+[appearance.title_bar]
+mode = "off"
+font = "Iosevka Nerd Font 11"
+
+[appearance.tab_bar]
+font = "Iosevka Nerd Font 11"
+
+[colors]
+background = "#1a1b26ff"
+backdrop = "#1a1b26ff"
+text_primary = "#c0caf5ff"
+text_muted = "#a9b1d6ff"
+accent_primary = "#7aa2f7ff"
+accent_secondary = "#bb9af7ff"
+warning = "#ff9e64ff"
+error = "#ff9e64ff"
+
+[colors.border]
+focused = "#7aa2f7ff"
+unfocused = "#3b4261ff"
+outer = "#1a1b26ff"
+
+[colors.tab_bar]
+active = "#7aa2f7ff"
+active_text = "#1a1b26ff"
+active_unfocused = "#3b4261ff"
+active_unfocused_text = "#c0caf5ff"
+background = "#1a1b26ff"
+text = "#a9b1d6ff"
+urgent = "#ff9e64ff"
+urgent_text = "#1a1b26ff"
+
+[colors.title_bar]
+background = "#1a1b26ff"
+background_unfocused = "#1a1b26ff"
+text = "#c0caf5ff"
+text_unfocused = "#a9b1d6ff"

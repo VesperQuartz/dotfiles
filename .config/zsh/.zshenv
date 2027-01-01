@@ -85,7 +85,7 @@ export MVN_HOME=/home/brown/Maven
 export MYSQL_HISTFILE="$XDG_DATA_HOME"/mysql_history
 export NMAP_SCRIPT=/usr/share/nmap/scripts
 export NODE=/home/brown/node/bin
-export NODE_OPTIONS="--max-old-space-size=31384 --localstorage-file=/home/brown/.localstorage"
+export NODE_OPTIONS="--max-old-space-size=8192 --localstorage-file=/home/brown/.localstorage"
 export ADB_TRACE=0
 export NODE_REPL_HISTORY="$XDG_DATA_HOME"/node_repl_history
 export HISTSIZE=1000000000

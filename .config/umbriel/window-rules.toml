@@ -1,0 +1,205 @@
+[[window_rule]]
+match.app_id = [
+  "^firefox$",
+  "^firedragon$",
+  "^zen$",
+  "^zen-alpha$",
+  "^firefoxdeveloperedition$",
+  "^waterfox$",
+  "^FireFox$",
+  "^Thorium-browser$",
+  "^Navigator$",
+  "^Nightly$",
+]
+default_workspace = 1
+
+[[window_rule]]
+match.app_id = [
+  "^Alacritty$",
+  "^kitty$",
+  "^org[.]wezfurlong[.]wezterm$",
+  "^com[.]mitchellh[.]ghostty$",
+  "^Mate-terminal$",
+]
+default_workspace = 2
+
+[[window_rule]]
+match.app_id = [
+  "^org[.]gnome[.]Nautilus$",
+  "^dev[.]noctalia[.]luciole$",
+  "^thunar$",
+  "^Thunar$",
+  "^pcmanfm$",
+  "^Caja$",
+]
+default_workspace = 3
+
+[[window_rule]]
+match.app_id = [
+  "^dev[.]zed[.]Zed$",
+  "^remarkable$",
+  "^pinta$",
+  "^Eclipse$",
+  "^Gimp-2[.]10$",
+  "^VSCodium$",
+  "^code-oss$",
+  "^Code$",
+  "^Cursor$",
+  "^jetbrains-idea$",
+  "^jetbrains-idea-ce$",
+  "^jetbrains-pycharm$",
+  "^jetbrains-studio$",
+  "^postman$",
+  "^bruno$",
+]
+default_workspace = 4
+
+[[window_rule]]
+match.app_id = [
+  "^Celluloid$",
+  "^mpv$",
+  "^rhythmbox$",
+  "^Spotify$",
+  "^vlc$",
+]
+default_workspace = 5
+
+[[window_rule]]
+match.app_id = [
+  "^evince$",
+  "^org[.]pwmt[.]zathura$",
+  "^Atril$",
+  "^Foxit Reader$",
+  "^okular$",
+]
+default_workspace = 6
+
+[[window_rule]]
+match.app_id = [
+  "^org[.]telegram[.]desktop$",
+  "^telegramdesktop$",
+]
+default_workspace = 7
+
+[[window_rule]]
+match.app_id = [
+  "^org[.]qbittorrent[.]qBittorrent$",
+  "^qBittorrent$",
+]
+default_workspace = 8
+
+[[window_rule]]
+match.app_id = [
+  "^discord$",
+  "^scrcpy$",
+]
+default_workspace = 9
+
+[[window_rule]]
+match.app_id = [
+  "^figma-linux$",
+  "^org[.]zealdocs[.]zeal$",
+  "^virt-manager$",
+  "^Insomnia$",
+  "^VirtualBox Manager$",
+  "^Wpsoffice$",
+]
+default_workspace = 10
+
+[[window_rule]]
+match.app_id = [
+  "^alacritty$",
+  "^org[.]gnome[.]Nautilus$",
+  "^org[.]qbittorrent[.]qBittorrent$",
+  "^pcmanfm$",
+  "^telegramdesktop$",
+  "^bruno$",
+  "^discord$",
+  "^kitty$",
+  "^postman$",
+  "^st-256color$",
+  "^Spotify$",
+]
+opacity = 0.9
+
+[[window_rule]]
+match.app_id = "^scrcpy$"
+default_floating = true
+default_position = { anchor = "top_left", x = 30, y = 0 }
+border_width = 0
+
+[[window_rule]]
+match.app_id = "^jetbrains-studio$"
+border_width = 3
+
+[[window_rule]]
+match.app_id = "^jetbrains-studio$"
+match.title = "^(Settings|Preferences)$"
+default_floating = true
+default_floating_size_px = { width = 1000, height = 720 }
+default_position = { anchor = "center", x = 0, y = 0 }
+
+[[window_rule]]
+match.app_id = "^jetbrains-studio$"
+match.title = "^Project Structure$"
+default_floating = true
+default_floating_size_px = { width = 900, height = 720 }
+default_position = { anchor = "center", x = 0, y = 0 }
+
+[[window_rule]]
+match.app_id = "^jetbrains-studio$"
+match.title = ["SDK", "AVD Manager"]
+default_floating = true
+default_floating_size_px = { width = 900, height = 650 }
+default_position = { anchor = "center", x = 0, y = 0 }
+
+[[window_rule]]
+match.app_id = "^jetbrains-studio$"
+match.title = "^About$"
+default_floating = true
+default_position = { anchor = "center", x = 0, y = 0 }
+
+[[window_rule]]
+match.app_id = ["^Emulator$", "^emulator$"]
+default_floating = true
+border_width = 3
+
+[[window_rule]]
+match.app_id = "^yad$"
+default_floating = true
+border_width = 0
+
+[[window_rule]]
+match.app_id = "^zoom$"
+match.title = "Settings"
+default_floating = true
+default_floating_size_px = { width = 760, height = 400 }
+
+[[window_rule]]
+match.app_id = "^zoom$"
+match.title = "^(Zoom|About)$"
+default_floating = true
+border_width = 3
+
+[[window_rule]]
+match.app_id = "^Google-chrome"
+border_width = 0
+
+[[window_rule]]
+match.app_id = "^discord$"
+border_width = 0
+
+[[window_rule]]
+match.app_id = "^Spotify$"
+default_floating = true
+default_floating_size_px = { width = 760, height = 400 }
+border_width = 0
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+blur = true
+blur_optimized = true

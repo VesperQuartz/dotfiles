@@ -1,0 +1,33 @@
+[input]
+middle_click_paste = true
+
+[input.focus]
+follows_mouse = "off"
+
+[input.keyboard]
+repeat_delay = 250
+repeat_rate = 40
+
+[input.touchpad]
+tap = true
+drag_lock = "off"
+disable_while_typing = false
+accel_profile = "adaptive"
+natural_scroll = true
+
+[[input.device]]
+name = "AT Translated Set 2 keyboard"
+layout = "custom"
+
+[[input.device]]
+name = "2.4G Mouse"
+tap = true
+drag_lock = "off"
+disable_while_typing = true
+natural_scroll = true
+
+[[input.device]]
+name = "YICHIP 2.4G Receiver Consumer Control"
+tap = true
+disable_while_typing = true
+natural_scroll = true

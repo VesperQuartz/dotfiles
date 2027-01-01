@@ -63,4 +63,12 @@
     "enabled": true,
     "coloring": "indent_aware"
   },
+  "context_servers": {
+    "Neon": {
+      "source": "custom",
+      "type": "http",
+      "url": "https://mcp.neon.tech/mcp",
+      "headers": {}
+    }
+  },
 }

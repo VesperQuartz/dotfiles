@@ -1,0 +1,101 @@
+[keybinds]
+"Mod+Return" = { action = "spawn wezterm", repeat = false }
+"Mod+Tab" = "workspace-focus-last"
+"Mod+X" = { action = "session-lock", repeat = false }
+"Mod+C" = { action = "window-close", repeat = false }
+"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+R" = { action = "config-reload", repeat = false }
+"Mod+E" = { action = "spawn emote", repeat = false }
+"Mod+Shift+B" = { action = "spawn bzmenu --launcher fuzzel", repeat = false }
+"Mod+Shift+C" = { action = "spawn wezterm -e nvim ~/.config/umbriel/config.toml", repeat = false }
+"Mod+Shift+G" = { action = "spawn /home/brown/.config/umbriel/scripts/toggle-gaps.sh", repeat = false }
+"Mod+Shift+P" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+"Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
+"Mod+Shift+A" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
+"Mod+Ctrl+A" = { action = "spawn noctalia msg annotate", repeat = false }
+"Mod+Ctrl+C" = { action = "spawn hyprpicker -a", repeat = false }
+"Mod+Ctrl+Print" = "spawn wf-recorder -f ~/Videos/recording-$(date +%Y%m%d-%H%M%S).mp4"
+"Mod+Ctrl+Shift+Print" = "spawn pkill -INT wf-recorder"
+"Print" = { action = "spawn /home/brown/.config/umbriel/scripts/screenshot-region.sh", repeat = false }
+"Mod+Print" = "spawn wf-recorder -f ~/Videos/recording-$(date +%Y%m%d-%H%M%S).mp4"
+
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+
+"Mod+H" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+L" = "column-move-right"
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Right" = "column-move-right"
+
+"Alt+Left" = "workspace-move-to-output-left"
+"Alt+Right" = "workspace-move-to-output-right"
+"Alt+Up" = "workspace-move-to-output-up"
+"Alt+Down" = "workspace-move-to-output-down"
+
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+0" = "workspace-switch --index 10"
+
+"Mod+Shift+1" = "window-move-to-workspace-silent --index 1"
+"Mod+Shift+2" = "window-move-to-workspace-silent --index 2"
+"Mod+Shift+3" = "window-move-to-workspace-silent --index 3"
+"Mod+Shift+4" = "window-move-to-workspace-silent --index 4"
+"Mod+Shift+5" = "window-move-to-workspace-silent --index 5"
+"Mod+Shift+6" = "window-move-to-workspace-silent --index 6"
+"Mod+Shift+7" = "window-move-to-workspace-silent --index 7"
+"Mod+Shift+8" = "window-move-to-workspace-silent --index 8"
+"Mod+Shift+9" = "window-move-to-workspace-silent --index 9"
+"Mod+Shift+0" = "window-move-to-workspace-silent --index 10"
+
+"Mod+M" = "workspace-set-layout stacking"
+"Mod+S" = "column-toggle-tabbed"
+"Mod+T" = "layout-toggle-split"
+"Mod+O" = "window-toggle-pinned"
+"Mod+F" = "window-toggle-fullscreen"
+"Mod+Shift+F" = "window-set-primary-extent 1.0"
+"Mod+Shift+Space" = { action = "window-toggle-floating", repeat = false }
+"Mod+Space" = "window-focus-switch-floating"
+
+"Mod+Minus" = "window-move-to-scratchpad"
+"Mod+Shift+Minus" = "scratchpad-toggle"
+
+"Mod+Shift+R" = { action = "submap resize", repeat = false }
+"submap[resize],H" = "window-modify-primary-extent -0.02"
+"submap[resize],L" = "window-modify-primary-extent +0.02"
+"submap[resize],K" = "window-modify-secondary-extent -0.02"
+"submap[resize],J" = "window-modify-secondary-extent +0.02"
+"submap[resize],Left" = "window-modify-primary-extent -0.02"
+"submap[resize],Right" = "window-modify-primary-extent +0.02"
+"submap[resize],Up" = "window-modify-secondary-extent -0.02"
+"submap[resize],Down" = "window-modify-secondary-extent +0.02"
+"submap[resize],Return" = "submap reset"
+"submap[resize],Escape" = "submap reset"

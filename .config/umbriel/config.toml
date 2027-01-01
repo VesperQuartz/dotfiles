@@ -1,0 +1,14 @@
+[include]
+files = [
+  "general.toml",
+  "outputs.toml",
+  "input.toml",
+  "appearance.toml",
+  "layout.toml",
+  "window-rules.toml",
+  "layer-rules.toml",
+  "keybinds.toml",
+]
+
+[workspaces]
+back_and_forth = true

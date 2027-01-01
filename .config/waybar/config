@@ -75,10 +75,11 @@
     "format-wifi": "󰖩  󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}",
     "format-ethernet": "󰈀  󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}",
     "format-disconnected": "󰖪",
-    "tooltip-format-wifi": "{essid}\n{signalStrength}%  {ipaddr}",
-    "tooltip-format-ethernet": "{ifname}  {ipaddr}",
+    "tooltip-format-wifi": "{essid}\n{signalStrength}%  {ipaddr}\n\nRight-click the tray icon to switch networks",
+    "tooltip-format-ethernet": "{ifname}  {ipaddr}\n\nRight-click the tray icon to switch networks",
     "tooltip-format-disconnected": "Disconnected",
-    "on-click": "nm-connection-editor"
+    "on-click": "pgrep -x nm-applet >/dev/null || nm-applet --indicator",
+    "on-click-right": "nm-connection-editor"
   },
   "pulseaudio": {
     "format": "{icon} {volume}%",

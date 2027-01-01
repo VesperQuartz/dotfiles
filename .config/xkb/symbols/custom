@@ -1,0 +1,8 @@
+default partial alphanumeric_keys modifier_keys
+xkb_symbols "basic" {
+    include "pc+us+inet(evdev)+capslock(swapescape)"
+    name[Group1] = "English (custom)";
+    key <HOME> { [ Tab ] };
+    key <PGUP> { [ Up ] };
+    key <PGDN> { [ Down ] };
+};

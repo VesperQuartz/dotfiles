@@ -1,10 +1,5 @@
 --sponsorblock-remove all
---cookies-from-browser chrome
---write-subs
---sub-langs "en.*"
---write-auto-subs
---embed-subs
---compat-options no-keep-subs
+--cookies-from-browser "firefox:/home/brown/.zen"
 --add-chapters
 --embed-thumbnail
 --embed-metadata
